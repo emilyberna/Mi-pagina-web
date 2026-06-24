@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Sitio</title>
+    <link rel="stylesheet" href="estilosmonica.css">
+</head>
+<body>
+    <header>
+        <h1>Bienvenido</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+    <section>
+        <h2>DOMINIO, HOSTING, FUNCIONAMIENTO Y DNS</h2>
+
+        <p>📌 <strong>Dominio</strong></p>
+        <p>Es el nombre único para identificar un sitio (ej: misitio.com). Incluye el nombre y la extensión (.com, .mx, .edu, etc.).</p>
+
+        <p>📌 <strong>Hosting (Alojamiento)</strong></p>
+        <p>Espacio en un servidor donde se guardan los archivos del sitio. Sus tipos principales:</p>
+        <ul>
+            <li>Compartido: Económico, varios sitios comparten recursos.</li>
+            <li>VPS: Mayor control y rendimiento.</li>
+            <li>Dedicado: Servidor exclusivo, más potente.</li>
+            <li>Gratuito: Como GitHub Pages, ideal para prácticas.</li>
+        </ul>
+
+        <p>📌 <strong>Funcionamiento</strong></p>
+        <p>El DNS traduce el dominio a una dirección IP. La conexión se hace mediante HTTP/HTTPS, que envían los datos del servidor al navegador del usuario.</p>
+    </section>
+    <footer>
+        <p>© 2026 - Todos los derechos reservados</p>
+    </footer>
+</body>
+<section>
+    <h2>Contáctanos</h2>
+    <form id="miFormulario">
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required><br><br>
+        <label>Correo:</label>
+        <input type="email" id="correo" required><br><br>
+        <button type="submit">Enviar</button>
+        <p id="mensaje"></p>
+    </form>
+
+    <button onclick="mostrarOcultar()">Ver información</button>
+    <p id="info" style="display:none; margin-top:1rem;">Esta información aparece y desaparece.</p>
+</section>
+
+<script>
+document.getElementById("miFormulario").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const nombre = document.getElementById("nombre").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const mensaje = document.getElementById("mensaje");
+
+    if(nombre === "" || correo === "") {
+        mensaje.textContent = "⚠️ Completa todos los campos";
+        mensaje.style.color = "red";
+    } else {
+        mensaje.textContent = "✅ Formulario enviado correctamente";
+        mensaje.style.color = "green";
+    }
+});
+
+function mostrarOcultar() {
+    const info = document.getElementById("info");
+    info.style.display = info.style.display === "none" ? "block" : "none";
+}
+</script>
+
+</html>
+

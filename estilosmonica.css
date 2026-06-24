@@ -1,0 +1,27 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #dc2626; }
+
+header { background-color: #ff0000; color: white; padding: 1rem; text-align: center; }
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    background: #f87171;
+    padding: 0.8rem;
+    list-style: none;
+}
+
+nav a { color: white; text-decoration: none; }
+
+section { padding: 2rem; }
+
+footer { background: #f87171; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
